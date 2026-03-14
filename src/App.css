@@ -1,0 +1,259 @@
+/* remove default browser spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* make page take full screen */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0f172a;
+  font-family: Inter, sans-serif;
+}
+
+/* hide scrollbar for cleaner UI */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* main dashboard layout */
+.dashboard {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  overflow: hidden;
+  background: #0f172a;
+
+  transform-origin: top left;
+}
+
+/* main content area */
+.main {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* main camera/map screen */
+.main-view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* container for camera and map */
+.camera-container,
+.map-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* video fills entire container */
+.camera-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* small preview window for switching views */
+.bottom-left-view {
+  position: absolute;
+
+  bottom: 40px;
+  left: 100px;
+
+  width: 18vw;
+  height: 12vw;
+
+  max-width: 260px;
+  max-height: 180px;
+
+  border-radius: 12px;
+  overflow: hidden;
+
+  border: 2px solid rgba(255, 255, 255, 0.8);
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+
+  cursor: pointer;
+  z-index: 20;
+}
+
+/* zoom buttons + slider container */
+.zoom-container {
+  position: absolute;
+
+  left: 10px;
+  bottom: 40px;
+
+  height: 14vw;
+  max-height: 180px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+
+  z-index: 2000;
+}
+
+/* zoom buttons */
+.zoom-container button {
+  width: 18px;
+  height: 18px;
+
+  border-radius: 50%;
+  border: none;
+
+  background: #1f2937;
+  color: white;
+
+  font-size: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+}
+
+/* zoom slider */
+.zoom-container input {
+  -webkit-appearance: none;
+  appearance: none;
+
+  width: 10vw;
+  max-width: 180px;
+
+  height: 2px;
+
+  background: #1f2937;
+
+  transform: rotate(270deg);
+
+  cursor: pointer;
+}
+
+/* slider thumb */
+.zoom-container input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+  background: #1f2937;
+}
+
+.zoom-container input::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1f2937;
+}
+
+/* emergency stop button position */
+.emergency-stop {
+  position: absolute;
+
+  right: 1.5vw;
+  bottom: 3vh;
+
+  z-index: 1500;
+}
+
+/* joystick control position */
+.joystick-container {
+  position: absolute;
+
+  right: 5vw;
+  bottom: 6vh;
+
+  z-index: 1500;
+}
+
+/* laptop adjustments */
+@media (max-width: 1366px) {
+  .bottom-left-view {
+    left: 80px;
+  }
+
+  .joystick-container {
+    transform: scale(0.9);
+  }
+}
+
+/* tablet adjustments */
+@media (max-width: 1024px) {
+  .bottom-left-view {
+    width: 22vw;
+    height: 15vw;
+    left: 70px;
+  }
+
+  .joystick-container {
+    transform: scale(0.8);
+  }
+
+  .emergency-stop {
+    transform: scale(0.85);
+  }
+}
+
+/* small tablet */
+@media (max-width: 768px) {
+  .bottom-left-view {
+    width: 30vw;
+    height: 20vw;
+    left: 60px;
+  }
+
+  .joystick-container {
+    transform: scale(0.7);
+  }
+
+  .emergency-stop {
+    transform: scale(0.7);
+  }
+
+  .zoom-container {
+    transform: scale(0.85);
+  }
+}
+
+/* scale dashboard for mobile */
+@media (max-width: 768px) {
+  .dashboard {
+    transform: scale(0.6);
+    width: 166%;
+    height: 166%;
+  }
+}
+
+/* extra small phones */
+@media (max-width: 480px) {
+  .dashboard {
+    transform: scale(0.5);
+    width: 200%;
+    height: 200%;
+  }
+}

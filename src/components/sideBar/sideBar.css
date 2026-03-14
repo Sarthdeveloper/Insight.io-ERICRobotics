@@ -1,0 +1,143 @@
+/* sidebar wrapper fixed on left */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  height: 100vh;
+
+  z-index: 1000;
+}
+
+/* main sidebar container */
+
+.sidebar-content {
+  width: 70px;
+  height: 100%;
+
+  background: linear-gradient(to bottom, #202d3e 45%, #010408 90%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  border-radius: 0 7px 7px 0;
+
+  overflow: hidden;
+}
+
+/* logo at top */
+
+.sidebar-logo {
+  width: 60px;
+  height: 70px;
+
+  margin-top: 10px;
+
+  cursor: pointer;
+  object-fit: contain;
+}
+
+/* icon menu section */
+
+.sidebar-menu {
+  margin-top: 40px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 20px;
+}
+
+/* individual menu item */
+
+.sidebar-menu-item {
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+/* sidebar icons */
+
+.sidebar-menu-item svg {
+  stroke: #8a96a3;
+  fill: none;
+
+  transition: 0.2s ease;
+}
+
+/* hover effect for menu item */
+
+.sidebar-menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-menu-item:hover svg {
+  stroke: white;
+}
+
+/* user icon positioned at bottom */
+
+.user {
+  margin-top: auto;
+  margin-bottom: 20px;
+}
+
+/* laptop adjustments */
+
+@media (max-width: 1366px) {
+  .sidebar-content {
+    width: 65px;
+  }
+
+  .sidebar-menu-item {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* tablet adjustments */
+
+@media (max-width: 1024px) {
+  .sidebar-content {
+    width: 60px;
+  }
+
+  .sidebar-menu {
+    gap: 16px;
+  }
+
+  .sidebar-menu-item {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* small screen adjustments */
+
+@media (max-width: 768px) {
+  .sidebar-content {
+    width: 55px;
+  }
+
+  .sidebar-menu-item {
+    width: 34px;
+    height: 34px;
+  }
+
+  .sidebar-logo {
+    width: 50px;
+    height: 60px;
+  }
+}

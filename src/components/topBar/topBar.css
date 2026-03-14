@@ -1,0 +1,338 @@
+/* import fonts used in the topbar */
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* reset default browser spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* main topbar container */
+.topbar {
+  margin-left: 3vw;
+  display: flex;
+  justify-content: space-around;
+  margin-top: 0px;
+  width: 100%;
+  z-index: 1000;
+  position: fixed;
+  font-family: Inter, sans-serif;
+}
+
+/* center status indicators section */
+.topbar-content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: fit-content;
+  padding: 20px 30px;
+  min-width: max-content;
+
+  background: rgba(5, 15, 30, 0.55);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 0px 0px 16px 16px;
+
+  color: white;
+  font-size: 14px;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* individual status item */
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* battery outline */
+.battery-icon {
+  width: 26px;
+  height: 12px;
+  border: 2px solid white;
+  border-radius: 3px;
+  position: relative;
+}
+
+/* battery fill level */
+.battery-level {
+  height: 100%;
+  width: 100%;
+  background: #6bff7b;
+  border-radius: 1px;
+  transition: 0.3s;
+}
+
+/* signal strength bars container */
+.signal-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+/* individual signal bar */
+.signal-bar {
+  width: 4px;
+  background: #555;
+  border-radius: 2px;
+}
+
+/* signal bar heights */
+.signal-bar:nth-child(1) {
+  height: 4px;
+}
+
+.signal-bar:nth-child(2) {
+  height: 7px;
+}
+
+.signal-bar:nth-child(3) {
+  height: 10px;
+}
+
+.signal-bar:nth-child(4) {
+  height: 13px;
+}
+
+/* active signal bar */
+.active {
+  background: #6bff7b;
+}
+
+.active-signal {
+  background: #6bff7b;
+}
+
+/* highlight selected mode */
+.active-mode {
+  color: #ffffff;
+  background: #18242f;
+  padding: 5px 7px;
+  border-radius: 50px;
+}
+
+/* small status indicator dot */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* green status indicator */
+.green {
+  background: #6bff7b;
+  box-shadow: 0 0 6px #6bff7b;
+}
+
+/* signal label text */
+#signal-text {
+  font-size: 14px;
+}
+
+/* grey colored text */
+.grey {
+  color: #c8c6c6;
+}
+
+/* left side controls (status + goal) */
+.topbar-left-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* right side controls (mode + initiate) */
+.topbar-right-content {
+  display: flex;
+  flex-direction: column;
+
+  align-items: end;
+  gap: 10px;
+}
+
+/* mission status box */
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  min-width: 250px;
+  font-size: 14px;
+  height: fit-content;
+  padding: 7px 5px;
+  padding-left: 10px;
+  background-color: #fcfcfa;
+  border-radius: 50px;
+  font-weight: 600;
+  color: #212e3e;
+}
+
+/* quick goal and initiate buttons */
+.goal,
+.initiate {
+  background-color: #fcfcfa;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 50px;
+  padding: 7px 5px;
+  padding-left: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  width: fit-content;
+  gap: 21px;
+  color: #212e3e;
+}
+
+/* mode switch container */
+.mode {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  min-width: 210px;
+  font-size: 13px;
+  height: max-content;
+  padding: 7px 5px;
+  padding-left: 10px;
+  background-color: #fcfcfa;
+  border-radius: 50px;
+  color: #212e3e;
+}
+
+/* circular buttons */
+button {
+  border-radius: 50%;
+  padding: 5px;
+  width: 25px;
+  height: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  background-color: #212e3e;
+  border: none;
+  color: #fcfcfa;
+}
+
+/* status text layout */
+.left {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  align-items: center;
+}
+
+/* lighter status label */
+.status-text {
+  color: #bdc2c1;
+}
+
+/* auto/manual toggle */
+.switch-mode {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-radius: 50px;
+  background-color: #cdcecb;
+  cursor: pointer;
+}
+
+/* padding helpers */
+.padding-right {
+  padding-right: 7px;
+}
+
+.padding-left {
+  padding-left: 7px;
+}
+
+/* active mode styling */
+.active {
+  color: #ffffff;
+  background-color: #18242f;
+  padding: 5px 7px;
+  border-radius: 50px;
+}
+
+/* adjustments for large laptops */
+@media (max-width: 1366px) {
+  .topbar-content {
+    gap: 30px;
+    padding: 18px 24px;
+    transform: scale(0.95);
+  }
+
+  .status {
+    min-width: 220px;
+  }
+
+  .mode {
+    min-width: 190px;
+  }
+}
+
+/* adjustments for tablets / small laptops */
+@media (max-width: 1024px) {
+  .topbar-content {
+    gap: 20px;
+    padding: 16px 20px;
+    transform: scale(0.9);
+  }
+
+  .topbar-left-content {
+    transform: scale(0.9);
+  }
+
+  .topbar-right-content {
+    transform: scale(0.9);
+  }
+
+  .status {
+    min-width: 200px;
+  }
+
+  .mode {
+    min-width: 170px;
+  }
+
+  .goal,
+  .initiate {
+    gap: 14px;
+  }
+}
+
+/* scaling for small tablets */
+@media (max-width: 768px) {
+  .topbar-content {
+    transform: scale(0.8);
+  }
+
+  .topbar-left-content {
+    transform: scale(0.8);
+  }
+
+  .topbar-right-content {
+    transform: scale(0.8);
+  }
+}
+
+/* scaling for mobile screens */
+@media (max-width: 480px) {
+  .topbar-content {
+    transform: scale(0.7);
+  }
+
+  .topbar-left-content {
+    transform: scale(0.7);
+  }
+
+  .topbar-right-content {
+    transform: scale(0.7);
+  }
+}

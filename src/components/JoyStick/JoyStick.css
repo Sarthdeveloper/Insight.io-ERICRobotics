@@ -1,0 +1,84 @@
+/* position joystick on bottom right */
+
+.joystick-container {
+  position: absolute;
+  right: 57px;
+  bottom: 15px;
+}
+
+/* circular joystick base */
+
+.joystick {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #1f2937;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* center circle showing WASD keys */
+
+.center {
+  width: 70px;
+  height: 70px;
+  background: #e5e7eb;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* row for A and D keys */
+
+.middle {
+  display: flex;
+  gap: 10px;
+}
+
+/* arrow buttons around joystick */
+
+.joystick button {
+  position: absolute;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* forward button */
+
+.up {
+  top: 10px;
+}
+
+/* backward button */
+
+.down {
+  bottom: 10px;
+}
+
+/* left button */
+
+.left {
+  left: 10px;
+}
+
+/* right button */
+
+.right {
+  right: 10px;
+}
+
+/* small hover animation */
+
+.joystick button:hover {
+  transform: scale(1.2);
+  transition: 0.15s;
+}

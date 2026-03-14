@@ -1,0 +1,72 @@
+.zoom-container {
+  position: absolute;
+  left: 20px;
+  bottom: 180px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  z-index: 20;
+}
+
+/* plus / minus buttons */
+
+.zoom-container button {
+  width: 26px;
+  height: 26px;
+
+  border-radius: 50%;
+  border: none;
+
+  background: #1f2937;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* slider track */
+
+.zoom-container input {
+  -webkit-appearance: none;
+  appearance: none;
+
+  width: 120px;
+  height: 2px;
+
+  background: #1f2937;
+
+  transform: rotate(270deg);
+
+  cursor: pointer;
+}
+
+/* slider knob */
+
+.zoom-container input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+
+  width: 12px;
+  height: 12px;
+
+  border-radius: 50%;
+
+  background: #1f2937;
+
+  cursor: pointer;
+}
+
+.zoom-container input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+
+  border-radius: 50%;
+
+  background: #1f2937;
+}
