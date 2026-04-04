@@ -1,4 +1,4 @@
-import "./Joystick.css";
+import "./JoyStick.css";
 
 function Joystick() {
 
